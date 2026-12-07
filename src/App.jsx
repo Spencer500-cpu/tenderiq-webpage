@@ -1,6 +1,9 @@
 import { useState } from 'react'
 
 const registerUrl = 'https://www.tenderiq.co.zw/login'
+const contactEmail = 'info@tenderiq.co.zw'
+const whatsappUrl = `https://wa.me/263772198275?text=${encodeURIComponent('Hi TenderIQ, please assist me with obtaining a PRAZ verification code.')}`
+const emailUrl = `mailto:${contactEmail}?subject=${encodeURIComponent('PRAZ verification code request')}`
 
 const navigation = [
   ['About', '#about'],
@@ -74,6 +77,24 @@ function CheckIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="mt-0.5 h-5 w-5 shrink-0">
       <path d="m4 10.5 4 4 8-9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
+      <path d="M20.2 11.8a8.2 8.2 0 0 1-12.1 7.2l-4.3 1.1 1.1-4.2a8.2 8.2 0 1 1 15.3-4.1Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M9.1 7.6c-.3-.6-1-.6-1.3-.1-.6.7-.9 1.4-.5 2.5.8 2.2 2.7 4.2 5 5.2 1.1.4 1.9.1 2.6-.5.4-.3.4-1-.2-1.3l-1.5-.7c-.3-.1-.6-.1-.8.2l-.5.6c-1.1-.5-2-1.4-2.5-2.5l.6-.5c.3-.2.3-.5.2-.8l-.7-1.6Z" fill="currentColor" />
+    </svg>
+  )
+}
+
+function EmailIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
+      <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.7" />
+      <path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -394,36 +415,95 @@ export default function App() {
               ))}
             </ol>
 
-            <div className="mt-8 grid gap-6 rounded-2xl bg-midnight p-5 text-white sm:p-8 lg:grid-cols-[.7fr_1.3fr] lg:items-center">
+            <div className="mt-8 grid gap-6 rounded-2xl bg-midnight p-5 text-white sm:p-8 lg:grid-cols-[.7fr_1.3fr] lg:items-start">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.18em] text-lime">Illustrative example</p>
-                <h3 className="mt-3 text-2xl font-bold tracking-tight">A preview of an opportunity card.</h3>
+                <p className="text-[10px] font-bold uppercase tracking-[.18em] text-lime">Email notification sample</p>
+                <h3 className="mt-3 text-2xl font-bold tracking-tight">PRAZ Tender Digest</h3>
                 <p className="mt-3 text-sm leading-6 text-slate-300">
-                  The details below are sample content only, not a live tender or TenderIQ alert.
+                  An example of a tender digest email from TenderIQ. The opportunities shown are illustrative, not live listings.
                 </p>
-              </div>
-              <article className="rounded-xl border border-slate-200 bg-white p-5 text-ink shadow-card sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-[10px] font-bold uppercase tracking-[.16em] text-teal-800">Sample opportunity</p>
-                  <span className="rounded-full bg-lime/30 px-3 py-1 text-[10px] font-bold uppercase tracking-[.1em] text-teal-950">
-                    Illustrative only
-                  </span>
+                <div className="mt-6 rounded-xl border border-white/15 bg-white/5 p-5">
+                  <h4 className="text-lg font-bold text-white">Need a PRAZ verification code?</h4>
+                  <p className="mt-2 text-sm leading-6 text-slate-300">
+                    Contact TenderIQ to request assistance via WhatsApp or email.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#20c35a] px-4 text-sm font-bold text-[#071c2f] transition hover:bg-[#48dc78]"
+                    >
+                      <WhatsAppIcon /> WhatsApp
+                    </a>
+                    <a
+                      href={emailUrl}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/25 px-4 text-sm font-bold text-white transition hover:bg-white/10"
+                    >
+                      <EmailIcon /> Email TenderIQ
+                    </a>
+                  </div>
+                  <p className="mt-3 break-all text-xs text-slate-300">{contactEmail}</p>
                 </div>
-                <h4 className="mt-4 text-xl font-bold tracking-tight text-midnight">Supply of office stationery</h4>
-                <dl className="mt-5 grid gap-4 border-t border-slate-200 pt-4 sm:grid-cols-3">
-                  <div>
-                    <dt className="text-[10px] font-bold uppercase tracking-[.1em] text-slate-500">Procuring entity</dt>
-                    <dd className="mt-1 text-sm font-semibold text-slate-800">Example organisation</dd>
+              </div>
+              <article className="overflow-hidden rounded-xl border border-slate-200 bg-[#f7f8fa] text-ink shadow-card">
+                <header className="border-b border-slate-200 bg-white px-5 py-4 sm:px-6">
+                  <p className="text-xs text-slate-500">
+                    From <span className="font-semibold text-slate-800">{contactEmail}</span>
+                  </p>
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                    <h4 className="text-lg font-bold text-midnight">PRAZ Tender Digest</h4>
+                    <span className="rounded-full bg-amber-100 px-3 py-1 text-[9px] font-extrabold uppercase tracking-[.12em] text-amber-900">
+                      Sample email
+                    </span>
                   </div>
-                  <div>
-                    <dt className="text-[10px] font-bold uppercase tracking-[.1em] text-slate-500">Category</dt>
-                    <dd className="mt-1 text-sm font-semibold text-slate-800">Supplies</dd>
+                </header>
+                <div className="p-4 sm:p-5">
+                  <p className="text-center text-sm font-semibold text-slate-800">
+                    We found sample opportunities matching your criteria.
+                  </p>
+                  <p className="mt-1 text-center text-xs text-slate-500">
+                    Example notification — not a live digest
+                  </p>
+                  <div className="mt-4 grid gap-3">
+                    {[
+                      {
+                        title: 'SUPPLY AND DELIVERY OF OFFICE STATIONERY',
+                        entity: 'Example procuring organisation',
+                        category: 'Supplies',
+                      },
+                      {
+                        title: 'FACILITY MAINTENANCE SERVICES',
+                        entity: 'Example public institution',
+                        category: 'Services',
+                      },
+                    ].map(opportunity => (
+                      <div key={opportunity.title} className="rounded-lg border border-slate-200 bg-white p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="rounded bg-amber-100 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[.08em] text-amber-900">
+                            Sample relevance
+                          </span>
+                          <span className="text-[9px] font-bold uppercase tracking-[.08em] text-slate-500">Illustrative only</span>
+                        </div>
+                        <h5 className="mt-3 text-sm font-extrabold leading-5 text-slate-900">{opportunity.title}</h5>
+                        <dl className="mt-3 grid gap-x-3 gap-y-1.5 text-xs sm:grid-cols-[auto_1fr]">
+                          <dt className="text-slate-500">Procuring entity:</dt>
+                          <dd className="font-medium text-slate-700">{opportunity.entity}</dd>
+                          <dt className="text-slate-500">Closing date:</dt>
+                          <dd className="font-medium text-slate-700">Example date</dd>
+                          <dt className="text-slate-500">Category:</dt>
+                          <dd className="font-medium text-slate-700">{opportunity.category}</dd>
+                        </dl>
+                        <span
+                          aria-hidden="true"
+                          className="mt-4 inline-flex min-h-9 items-center rounded-md bg-blue-600 px-4 text-xs font-bold text-white"
+                        >
+                          View Opportunity →
+                        </span>
+                      </div>
+                    ))}
                   </div>
-                  <div>
-                    <dt className="text-[10px] font-bold uppercase tracking-[.1em] text-slate-500">Closing date</dt>
-                    <dd className="mt-1 text-sm font-semibold text-slate-800">Example date</dd>
-                  </div>
-                </dl>
+                </div>
               </article>
             </div>
           </div>
@@ -554,6 +634,16 @@ export default function App() {
           </small>
         </div>
       </footer>
+
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Request PRAZ verification assistance on WhatsApp"
+        className="fixed bottom-5 right-5 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#20c35a] text-[#071c2f] shadow-xl transition hover:scale-105 hover:bg-[#48dc78] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#20c35a]"
+      >
+        <WhatsAppIcon />
+      </a>
     </div>
   )
 }
