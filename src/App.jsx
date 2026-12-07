@@ -5,6 +5,7 @@ const registerUrl = 'https://www.tenderiq.co.zw/login'
 const navigation = [
   ['About', '#about'],
   ['Why TenderIQ', '#benefits'],
+  ['How it works', '#how-it-works'],
   ['Plans', '#pricing'],
   ['FAQs', '#faq'],
 ]
@@ -73,15 +74,6 @@ function CheckIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="mt-0.5 h-5 w-5 shrink-0">
       <path d="m4 10.5 4 4 8-9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-function BrandMark() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" className="h-9 w-9">
-      <path d="M20 3.5 36.5 20 20 36.5 3.5 20 20 3.5Z" stroke="currentColor" strokeWidth="2.5" />
-      <path d="M13 25V15h14M13 20h12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
     </svg>
   )
 }
@@ -163,7 +155,7 @@ export default function App() {
       <header className="relative z-20 border-b border-slate-200/80 bg-white">
         <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <a href="#top" className="inline-flex shrink-0 items-center gap-2.5" aria-label="TenderIQ home">
-            <span className="text-teal-800"><BrandMark /></span>
+            <img src="/tenderiq-logo.jpeg" alt="" className="h-11 w-11 shrink-0 rounded-full object-cover" />
             <span className="text-xl font-extrabold tracking-[-.07em] text-midnight">
               Tender<span className="text-teal-700">IQ</span>
             </span>
@@ -253,12 +245,11 @@ export default function App() {
               <div className="absolute h-72 w-72 rounded-full bg-tide/10 blur-3xl" />
               <div className="orbit-spin absolute h-[340px] w-[340px] rounded-full border border-dashed border-teal-100/20" />
               <div className="absolute h-[245px] w-[245px] rounded-full border border-lime/25" />
-              <div className="relative z-10 grid h-40 w-40 place-items-center rounded-full border border-lime/60 bg-gradient-to-br from-teal-900 to-[#082234] shadow-[0_0_0_15px_rgba(23,197,187,.04),0_18px_70px_rgba(0,0,0,.25)]">
-                <div className="text-center">
-                  <span className="block text-5xl font-extrabold tracking-[-.1em] text-lime">TIQ</span>
-                  <span className="mt-1 block text-[8px] font-bold leading-4 tracking-[.18em] text-teal-100">TENDER<br />INTELLIGENCE</span>
-                </div>
-              </div>
+              <img
+                src="/tenderiq-logo.jpeg"
+                alt=""
+                className="relative z-10 h-52 w-52 rounded-full object-cover shadow-[0_18px_70px_rgba(0,0,0,.3)]"
+              />
               <div className="absolute left-0 top-14 rounded-md border border-white/15 bg-[#0f2c3c]/95 px-4 py-3 text-[10px] font-semibold text-slate-200 shadow-xl">
                 <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-tide" />
                 Find opportunities
@@ -375,10 +366,73 @@ export default function App() {
           </div>
         </section>
 
+        <section id="how-it-works" className="scroll-mt-8 bg-[#f3f7f4] py-20 sm:py-28">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <div className="grid gap-5 md:grid-cols-[.65fr_1.35fr] md:items-end">
+              <SectionLabel number="03">How it works</SectionLabel>
+              <div className="max-w-3xl">
+                <h2 className="text-4xl font-bold leading-tight tracking-[-.065em] text-midnight sm:text-5xl">
+                  Find the opportunities worth your attention.
+                </h2>
+                <p className="mt-4 text-sm leading-7 text-muted">
+                  Set your preferences, receive tender alerts, and review the details before deciding what to pursue.
+                </p>
+              </div>
+            </div>
+
+            <ol className="mt-10 grid gap-3 md:grid-cols-3">
+              {[
+                ['01', 'Set your focus', 'Choose the categories and procuring entities that matter to you.'],
+                ['02', 'Receive tender alerts', 'Get personalised alerts based on your selected preferences.'],
+                ['03', 'Review and decide', 'Check the opportunity details and requirements before taking your next step.'],
+              ].map(([number, title, description]) => (
+                <li key={number} className="rounded-xl border border-slate-200 bg-white p-5">
+                  <span className="text-xs font-extrabold tracking-[.14em] text-teal-700">{number}</span>
+                  <h3 className="mt-4 text-lg font-bold text-midnight">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-8 grid gap-6 rounded-2xl bg-midnight p-5 text-white sm:p-8 lg:grid-cols-[.7fr_1.3fr] lg:items-center">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[.18em] text-lime">Illustrative example</p>
+                <h3 className="mt-3 text-2xl font-bold tracking-tight">A preview of an opportunity card.</h3>
+                <p className="mt-3 text-sm leading-6 text-slate-300">
+                  The details below are sample content only, not a live tender or TenderIQ alert.
+                </p>
+              </div>
+              <article className="rounded-xl border border-slate-200 bg-white p-5 text-ink shadow-card sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[.16em] text-teal-800">Sample opportunity</p>
+                  <span className="rounded-full bg-lime/30 px-3 py-1 text-[10px] font-bold uppercase tracking-[.1em] text-teal-950">
+                    Illustrative only
+                  </span>
+                </div>
+                <h4 className="mt-4 text-xl font-bold tracking-tight text-midnight">Supply of office stationery</h4>
+                <dl className="mt-5 grid gap-4 border-t border-slate-200 pt-4 sm:grid-cols-3">
+                  <div>
+                    <dt className="text-[10px] font-bold uppercase tracking-[.1em] text-slate-500">Procuring entity</dt>
+                    <dd className="mt-1 text-sm font-semibold text-slate-800">Example organisation</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[10px] font-bold uppercase tracking-[.1em] text-slate-500">Category</dt>
+                    <dd className="mt-1 text-sm font-semibold text-slate-800">Supplies</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[10px] font-bold uppercase tracking-[.1em] text-slate-500">Closing date</dt>
+                    <dd className="mt-1 text-sm font-semibold text-slate-800">Example date</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section id="pricing" className="scroll-mt-8 bg-paper py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="mx-auto mb-10 max-w-3xl text-center">
-              <SectionLabel number="03">Proposed subscription pricing</SectionLabel>
+              <SectionLabel number="04">Proposed subscription pricing</SectionLabel>
               <h2 className="mt-4 text-4xl font-bold tracking-[-.065em] text-midnight sm:text-5xl">
                 A plan for every stage.
               </h2>
@@ -410,6 +464,22 @@ export default function App() {
             <p className="mt-4 text-xs leading-5 text-slate-500">
               Enterprise pricing starts at $199 per month and from $1,990 annually. Final pricing depends on user requirements and organisational needs.
             </p>
+
+            <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-teal-200 bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div className="max-w-2xl">
+                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-teal-800">For larger organisations</p>
+                <h3 className="mt-2 text-2xl font-bold tracking-tight text-midnight">Need a more tailored setup?</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  The proposed Enterprise plan includes custom user allocations and commercial arrangements. Visit TenderIQ to explore access.
+                </p>
+              </div>
+              <a
+                href={registerUrl}
+                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-lg bg-midnight px-5 text-sm font-bold text-white transition hover:bg-teal-900"
+              >
+                Explore Enterprise access <ArrowIcon diagonal />
+              </a>
+            </div>
           </div>
         </section>
 
@@ -434,7 +504,7 @@ export default function App() {
         <section id="faq" className="bg-white py-20 sm:py-28">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 md:grid-cols-[.75fr_1.25fr] md:gap-16">
             <div>
-              <SectionLabel number="04">Good to know</SectionLabel>
+              <SectionLabel number="05">Good to know</SectionLabel>
               <h2 className="mt-5 text-4xl font-bold tracking-[-.065em] text-midnight sm:text-[2.9rem]">
                 A few quick answers.
               </h2>
@@ -451,6 +521,7 @@ export default function App() {
                 ['How do I get started?', 'Use the Register button to go to TenderIQ and follow the registration steps there.'],
                 ['Are these final subscription prices?', 'No. These are proposed prices in USD and are subject to review before public launch.'],
                 ['How does annual billing work?', 'Pay for 10 months and receive 12 months of access, which is approximately 16.7% off the monthly rate.'],
+                ['Can Enterprise plans be tailored?', 'The proposal includes custom user allocations and commercial arrangements. Final terms are subject to review before public launch.'],
                 ['Does TenderIQ guarantee a tender award?', 'No. Tender decisions are made by the issuing organisations. Always review the original tender details, eligibility requirements and deadlines before applying.'],
               ].map(([question, answer]) => (
                 <details key={question} className="group">
@@ -469,7 +540,7 @@ export default function App() {
       <footer className="bg-midnight text-white">
         <div className="mx-auto grid max-w-7xl grid-cols-2 items-center gap-5 px-5 py-8 sm:px-8 md:grid-cols-[1fr_1.2fr_auto_auto] md:gap-8">
           <a href="#top" className="inline-flex items-center gap-2.5" aria-label="TenderIQ home">
-            <span className="text-teal-300"><BrandMark /></span>
+            <img src="/tenderiq-logo.jpeg" alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />
             <span className="text-xl font-extrabold tracking-[-.07em]">Tender<span className="text-teal-300">IQ</span></span>
           </a>
           <p className="col-span-2 row-start-2 m-0 text-xs text-slate-400 md:col-span-1 md:row-auto">
