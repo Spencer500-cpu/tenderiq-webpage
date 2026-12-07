@@ -2,7 +2,7 @@
 
 A responsive React and Tailwind CSS landing page for TenderIQ.
 
-The page includes a product overview, a three-step guide, an illustrative PRAZ email digest, proposed subscription plans, and an Enterprise call to action. Sample opportunities are not live listings. Visitors can contact TenderIQ at `info@tenderiq.co.zw` or via WhatsApp for PRAZ verification assistance. The TenderIQ brand logo is served from `public/tenderiq-logo.jpeg`.
+The page includes a product overview, an illustrative PRAZ email digest, proposed subscription plans with a savings calculator, and Enterprise information. Sample opportunities are not live listings. Visitors can contact TenderIQ at `info@tenderiq.co.zw` or via WhatsApp for PRAZ verification assistance; request links prompt for the person's or company's name. Visitors can share the site through either channel. A mobile action bar keeps Register and WhatsApp links accessible on small screens. The TenderIQ brand logo is served from `public/tenderiq-logo.jpeg`.
 
 ## Run locally
 

@@ -2,8 +2,12 @@ import { useState } from 'react'
 
 const registerUrl = 'https://www.tenderiq.co.zw/login'
 const contactEmail = 'info@tenderiq.co.zw'
-const whatsappUrl = `https://wa.me/263772198275?text=${encodeURIComponent('Hi TenderIQ, please assist me with obtaining a PRAZ verification code.')}`
-const emailUrl = `mailto:${contactEmail}?subject=${encodeURIComponent('PRAZ verification code request')}`
+const verificationRequestText = 'Hi TenderIQ,\n\nMy name or company is: [Enter your name or company]\nPlease assist me with obtaining a PRAZ verification code.'
+const whatsappUrl = `https://wa.me/263772198275?text=${encodeURIComponent(verificationRequestText)}`
+const emailUrl = `mailto:${contactEmail}?subject=${encodeURIComponent('PRAZ verification code request')}&body=${encodeURIComponent(verificationRequestText)}`
+const shareText = `Discover TenderIQ for tender opportunities: https://tenderiq-webpage.vercel.app/`
+const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`
+const emailShareUrl = `mailto:?subject=${encodeURIComponent('Discover TenderIQ')}&body=${encodeURIComponent(shareText)}`
 
 const navigation = [
   ['About', '#about'],
@@ -19,6 +23,8 @@ const plans = [
     audience: 'For individual tender seekers',
     monthly: '$15',
     annual: '$150',
+    monthlyAmount: 15,
+    annualAmount: 150,
     features: [
       '1 user',
       'Personalised tender alerts',
@@ -30,6 +36,8 @@ const plans = [
     audience: 'For growing teams',
     monthly: '$49',
     annual: '$490',
+    monthlyAmount: 49,
+    annualAmount: 490,
     features: [
       'Up to 3 users',
       'Centralised company preferences',
@@ -42,6 +50,8 @@ const plans = [
     audience: 'For established organisations',
     monthly: '$99',
     annual: '$990',
+    monthlyAmount: 99,
+    annualAmount: 990,
     features: [
       'Up to 5 users',
       'Centralised company preferences',
@@ -161,11 +171,65 @@ function PriceCard({ plan }) {
   )
 }
 
+function AnnualSavingsCalculator() {
+  const fixedPricePlans = plans.filter(plan => Number.isFinite(plan.monthlyAmount) && Number.isFinite(plan.annualAmount))
+  const [selectedPlanName, setSelectedPlanName] = useState(fixedPricePlans[0].name)
+  const selectedPlan = fixedPricePlans.find(plan => plan.name === selectedPlanName)
+  const monthlyTotal = selectedPlan.monthlyAmount * 12
+  const savings = monthlyTotal - selectedPlan.annualAmount
+  const savingsPercent = ((savings / monthlyTotal) * 100).toFixed(1)
+
+  return (
+    <section aria-labelledby="annual-calculator-title" className="mt-6 grid gap-5 rounded-2xl border border-slate-200 bg-white p-5 sm:grid-cols-[.9fr_1.1fr] sm:items-center sm:p-7">
+      <div>
+        <p className="text-[10px] font-bold uppercase tracking-[.16em] text-teal-800">Savings calculator</p>
+        <h3 id="annual-calculator-title" className="mt-2 text-xl font-bold tracking-tight text-midnight">
+          Compare proposed annual billing
+        </h3>
+        <p className="mt-2 text-sm leading-6 text-slate-600">
+          Choose a fixed-price plan to compare 12 monthly payments with its proposed annual price.
+        </p>
+        <label htmlFor="savings-plan" className="mt-4 block text-xs font-bold text-slate-700">
+          Select a plan
+        </label>
+        <select
+          id="savings-plan"
+          value={selectedPlanName}
+          onChange={event => setSelectedPlanName(event.target.value)}
+          className="mt-2 min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-midnight focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+        >
+          {fixedPricePlans.map(plan => (
+            <option key={plan.name} value={plan.name}>{plan.name}</option>
+          ))}
+        </select>
+      </div>
+      <div aria-live="polite" className="rounded-xl bg-teal-50 p-5">
+        <dl className="space-y-3 text-sm">
+          <div className="flex items-center justify-between gap-4">
+            <dt className="text-slate-600">12 monthly payments</dt>
+            <dd className="font-bold text-midnight">${monthlyTotal.toLocaleString('en-US')}</dd>
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <dt className="text-slate-600">Proposed annual price</dt>
+            <dd className="font-bold text-midnight">${selectedPlan.annualAmount.toLocaleString('en-US')}</dd>
+          </div>
+        </dl>
+        <p className="mt-4 border-t border-teal-200 pt-4 text-sm font-bold text-teal-950">
+          Estimated saving: ${savings.toLocaleString('en-US')} per year ({savingsPercent}%)
+        </p>
+        <p className="mt-2 text-xs leading-5 text-slate-600">
+          Estimates use proposed USD prices. Enterprise pricing is custom and is not included.
+        </p>
+      </div>
+    </section>
+  )
+}
+
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="min-h-screen bg-paper pb-[calc(5rem+env(safe-area-inset-bottom))] text-ink md:pb-0">
       <a
         href="#main"
         className="sr-only z-50 rounded bg-white px-4 py-3 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -425,7 +489,7 @@ export default function App() {
                 <div className="mt-6 rounded-xl border border-white/15 bg-white/5 p-5">
                   <h4 className="text-lg font-bold text-white">Need a PRAZ verification code?</h4>
                   <p className="mt-2 text-sm leading-6 text-slate-300">
-                    Contact TenderIQ to request assistance via WhatsApp or email.
+                    Contact TenderIQ via WhatsApp or email, and include your name or company name with your request.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-3">
                     <a
@@ -444,6 +508,25 @@ export default function App() {
                     </a>
                   </div>
                   <p className="mt-3 break-all text-xs text-slate-300">{contactEmail}</p>
+                  <div className="mt-5 border-t border-white/15 pt-4">
+                    <p className="text-[10px] font-bold uppercase tracking-[.14em] text-teal-100">Share TenderIQ</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <a
+                        href={whatsappShareUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/20 px-3 text-xs font-semibold text-white transition hover:bg-white/10"
+                      >
+                        <WhatsAppIcon /> Share on WhatsApp
+                      </a>
+                      <a
+                        href={emailShareUrl}
+                        className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/20 px-3 text-xs font-semibold text-white transition hover:bg-white/10"
+                      >
+                        <EmailIcon /> Share by email
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
               <article className="overflow-hidden rounded-xl border border-slate-200 bg-[#f7f8fa] text-ink shadow-card">
@@ -540,6 +623,8 @@ export default function App() {
                 2 months free
               </span>
             </div>
+
+            <AnnualSavingsCalculator />
 
             <p className="mt-4 text-xs leading-5 text-slate-500">
               Enterprise pricing starts at $199 per month and from $1,990 annually. Final pricing depends on user requirements and organisational needs.
@@ -640,10 +725,29 @@ export default function App() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Request PRAZ verification assistance on WhatsApp"
-        className="fixed bottom-5 right-5 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#20c35a] text-[#071c2f] shadow-xl transition hover:scale-105 hover:bg-[#48dc78] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#20c35a]"
+        className="fixed bottom-5 right-5 z-30 hidden h-14 w-14 place-items-center rounded-full bg-[#20c35a] text-[#071c2f] shadow-xl transition hover:scale-105 hover:bg-[#48dc78] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#20c35a] md:grid"
       >
         <WhatsAppIcon />
       </a>
+
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-3 pt-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(7,28,47,.08)] backdrop-blur md:hidden">
+        <div className="mx-auto flex max-w-lg gap-3">
+          <a
+            href={registerUrl}
+            className="inline-flex min-h-12 flex-1 items-center justify-center rounded-lg bg-midnight px-3 text-sm font-bold text-white transition hover:bg-teal-900"
+          >
+            Register
+          </a>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-[#20c35a] px-3 text-sm font-bold text-[#071c2f] transition hover:bg-[#48dc78]"
+          >
+            <WhatsAppIcon /> WhatsApp
+          </a>
+        </div>
+      </div>
     </div>
   )
 }
