@@ -12,3 +12,14 @@ npm run dev
 ```
 
 The Register links point to the existing TenderIQ login route. Subscription prices are marked as proposed and subject to review before public launch.
+## AutoBid & Quotation module scaffold
+
+A separate Vite, React, JavaScript and Tailwind scaffold is available in [`autobid-module/`](autobid-module/). To run its preview:
+
+```powershell
+cd autobid-module
+npm install
+npm run dev
+```
+
+The module is not connected to Tender IQ's authenticated tender dashboard, live supplier feeds or tender submission portal yet. Those integrations require the dashboard source and service credentials.
