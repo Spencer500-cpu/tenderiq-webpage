@@ -23,3 +23,5 @@ npm run dev
 ```
 
 The module is not connected to Tender IQ's authenticated tender dashboard, live supplier feeds or tender submission portal yet. Those integrations require the dashboard source and service credentials.
+
+When this branch is deployed, click **AutoBid preview** on the landing page or open `/?view=autobid` to view the demo module.
