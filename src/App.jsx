@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import AutoBidModule from '../autobid-module/src/components/AutoBidModule.jsx'
 
 const registerUrl = 'https://www.tenderiq.co.zw/login'
 const contactEmail = 'info@tenderiq.co.zw'
@@ -227,6 +228,15 @@ function AnnualSavingsCalculator() {
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const isAutoBidPreview = new URLSearchParams(window.location.search).get('view') === 'autobid'
+
+  useEffect(() => {
+    document.title = isAutoBidPreview ? 'TenderIQ | AutoBid preview' : 'TenderIQ | Access tenders quickly'
+  }, [isAutoBidPreview])
+
+  if (isAutoBidPreview) {
+    return <AutoBidModule onBack={() => window.location.assign('/')} />
+  }
 
   return (
     <div className="min-h-screen bg-paper pb-[calc(5rem+env(safe-area-inset-bottom))] text-ink md:pb-0">
@@ -261,6 +271,13 @@ export default function App() {
                 {label}
               </a>
             ))}
+            <a
+              href="/?view=autobid"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-lg bg-teal-50 px-3 py-2 text-sm font-bold text-teal-900 transition hover:bg-teal-100 md:py-1"
+            >
+              AutoBid preview
+            </a>
             <a
               href={registerUrl}
               className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-midnight px-4 text-sm font-bold text-white transition hover:bg-teal-900 md:hidden"
@@ -321,6 +338,9 @@ export default function App() {
                 </a>
                 <a href="#about" className="inline-flex items-center gap-2 text-sm font-bold text-slate-100 hover:text-lime">
                   Discover TenderIQ <span aria-hidden="true">↓</span>
+                </a>
+                <a href="/?view=autobid" className="inline-flex items-center gap-2 text-sm font-bold text-lime hover:text-white">
+                  See AutoBid demo <ArrowIcon />
                 </a>
               </div>
               <p className="mt-5 text-xs text-slate-400">Start with the opportunities that matter to you.</p>
